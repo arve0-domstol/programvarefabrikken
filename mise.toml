@@ -1,0 +1,7 @@
+# Verktøy for sbx-sandkassen (og lokal utvikling).
+# Installasjon: `mise install` i prosjektroten — brukt av scripts/run.sh.
+[tools]
+node = "22"
+
+[env]
+_.path = ["{{config_root}}/node_modules/.bin", "~/.local/share/mise/shims"]

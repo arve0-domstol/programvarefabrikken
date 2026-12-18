@@ -1,0 +1,22 @@
+# Hviteliste for kall mot Jira Cloud fra fabrikk-sandkassen (gjelder globalt).
+#
+# Jira-tokenet legges på av sbx-proxyen bare for api.atlassian.com (custom
+# secret for JIRA_API_TOKEN_STUB). For hver [vert] under blokkeres ALLE kall
+# (også lesing: GET, HEAD, OPTIONS) som ikke står i lista.
+#
+# Format og sti-mønstre som i github-hviteliste.txt. Første * etter /ex/jira
+# er cloudId for Jira-nettstedet. PUT .../issue/archive og .../issue/unarchive
+# (masse-arkivering) blokkeres alltid uavhengig av denne lista.
+#
+# Fabrikkens flyt krever:
+#  - GET  /issue/*         : lese saken og kommentarene (steg 1-4)
+#  - POST /comment         : legge til planen og sammendrag (steg 2, 9)
+#  - PUT  /comment/*       : justere plan-kommentaren (steg 4)
+# Ingen felt-endring på selve saken: status/assignee eier menneskene.
+
+[api.atlassian.com]
+GET /ex/jira/*/rest/api/3/myself                  # jira me
+GET /ex/jira/*/rest/api/3/issue/*                 # lese: sak, felt, kommentarer
+GET /ex/jira/*/rest/api/3/search/jql              # søk (verifisering av nøkkel)
+POST /ex/jira/*/rest/api/3/issue/*/comment        # kommentere: plan + sammendrag
+PUT /ex/jira/*/rest/api/3/issue/*/comment/*       # endre egen plan-kommentar (steg 4)

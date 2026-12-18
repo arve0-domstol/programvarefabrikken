@@ -1,0 +1,29 @@
+{
+  "name": "programvarefabrikken",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Slack-drevet programvarefabrikk: Jira-sak → plan → implementasjon → PR, trygt inne i en sbx-sandkasse",
+  "engines": {
+    "node": ">=22.6"
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/*.test.ts",
+    "start": "node dist/index.js",
+    "dev": "node --src --experimental-transform-types src/index.ts",
+    "smoke": "bash scripts/smoke-test.sh",
+    "verify": "npm run typecheck && npm test && bash scripts/smoke-test.sh"
+  },
+  "dependencies": {
+    "@earendil-works/pi-coding-agent": "^1.8.0",
+    "@slack/bolt": "^4.4.0",
+    "https-proxy-agent": "^9.1.0",
+    "undici": "^8.12.4"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.7.0"
+  }
+}

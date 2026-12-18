@@ -1,0 +1,19 @@
+{
+  "$schema": "https://pi.dev/schemas/models.schema.json",
+  "providers": {
+    "llama.cpp": {
+      "name": "llama.cpp (local)",
+      "baseUrl": "http://100.90.19.108:8080/v1",
+      "api": "openai-completions",
+      "apiKey": "llama.cpp",
+      "contextWindow": 65536,
+      "models": [
+        {
+          "id": "qwen4-35b",
+          "name": "Qwen4 35B",
+          "reasoning": true
+        }
+      ]
+    }
+  }
+}

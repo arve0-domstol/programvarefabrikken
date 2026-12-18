@@ -1,0 +1,35 @@
+# Hviteliste for skrivekall mot GitHub fra fabrikk-sandkassen (gjelder globalt).
+#
+# Lesing (GET, HEAD, OPTIONS) er alltid tillatt. For hver [vert] under blokkeres
+# alle skrivekall (POST, PUT, PATCH, DELETE) som ikke står i lista.
+#
+# Format:
+#   [vert]
+#   METODE[,METODE] /sti     # kommentar
+#
+# Sti-segmenter er bokstavelig tekst (a-z, 0-9, . _ ~ -), * (nøyaktig ett
+# segment) eller ** til slutt (alt under, inkludert stien selv). Store og små
+# bokstaver behandles likt.
+#
+# Fabrikken trenger IKKE push til main: git-receive-pack er med her fordi
+# agenten pusher feature-branches, men main er verna av branch protection på
+# GitHub. Tokenet i proxyen bør i tillegg være read-only når kun inspeksjon
+# trengs (sjekk scripts/sjekk-token.sh ved oppstart).
+
+[github.com]
+POST /*/*/git-upload-pack            # git fetch/clone/pull
+POST /*/*/git-receive-pack           # git push av feature-branchar (aldri main)
+POST /*/*/info/lfs/objects/batch     # git lfs
+
+[api.github.com]
+# GraphQL brukes av gh også til lesing (gh pr view/list/create) og er eneste måte
+# å resolve review-tråder på.
+POST /graphql
+
+# Lage PR (/lag-pr)
+POST /repos/*/*/pulls
+
+# Lese PR-tilbakemeldingar og svare (/korriger-tilbakeldinger-i-pr)
+POST /repos/*/*/issues/*/comments
+POST /repos/*/*/pulls/*/comments
+POST /repos/*/*/pulls/*/comments/*/replies
