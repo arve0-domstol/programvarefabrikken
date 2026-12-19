@@ -10,7 +10,7 @@
  *   fører til justert plan (editer av Jira-kommentaren).
  * - /start-implementasjon i tråden startar implementasjon av planen.
  * - Underveis: /git-commit for samanhengande endringar, /lag-pr,
- *   /korriger-tilbakeldinger-i-pr ved PR-tilbakemeldingar.
+ *   /korriger-tilbakemeldinger-i-pr ved PR-tilbakemeldingar.
  * - Til slutt: sammendrag på Jira med PR-lenke + varsel på Slack.
  */
 
@@ -46,7 +46,7 @@ export const KOMMANDOER = {
 	start: "/start-implementasjon",
 	commit: "/git-commit",
 	lagPr: "/lag-pr",
-	korriger: "/korriger-tilbakeldinger-i-pr",
+	korriger: "/korriger-tilbakemeldinger-i-pr",
 } as const;
 
 export type Kommando = (typeof KOMMANDOER)[keyof typeof KOMMANDOER];

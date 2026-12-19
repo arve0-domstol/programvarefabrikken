@@ -9,7 +9,7 @@
  *  5. /start-implementasjon → implementer planen.
  *  6. /git-commit → commit samanhengande endringar.
  *  7. /lag-pr → opne PR.
- *  8. /korriger-tilbakeldinger-i-pr → les PR-kommentarer, korriger, push.
+ *  8. /korriger-tilbakemeldinger-i-pr → les PR-kommentarer, korriger, push.
  *  9. Sammendrag på Jira med PR-lenke.
  * 10. Varsel på Slack om ferdig, med PR-lenke.
  */
@@ -260,7 +260,7 @@ export async function håndterKommando(deps: JobberDeps, melding: TrådMelding, 
 		case KOMMANDOER.korriger: {
 			await kjørImplementasjon(deps, melding, {
 				beskjed: [
-					`## Oppdrag: /korriger-tilbakeldinger-i-pr`,
+					`## Oppdrag: /korriger-tilbakemeldinger-i-pr`,
 					`Les alle kommentarer på PR-en (${tilstand.prUrl ?? "finn den med gh pr view"}),`,
 					`korriger koden, commit og push. Oppsummer kva du endra.`,
 				].join("\n"),

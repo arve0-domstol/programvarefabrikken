@@ -29,7 +29,7 @@ POST /graphql
 # Lage PR (/lag-pr)
 POST /repos/*/*/pulls
 
-# Lese PR-tilbakemeldingar og svare (/korriger-tilbakeldinger-i-pr)
+# Lese PR-tilbakemeldingar og svare (/korriger-tilbakemeldinger-i-pr)
 POST /repos/*/*/issues/*/comments
 POST /repos/*/*/pulls/*/comments
 POST /repos/*/*/pulls/*/comments/*/replies

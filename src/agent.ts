@@ -6,7 +6,7 @@
  *    Ingen write/edit — planen er eit tekstdokument, ikkje kodeendringar.
  *  - IMPLEMENTASJON (write/edit/bash + lesing): jobbar i det klonde repoet,
  *    commit-er samanhengande endringar (/git-commit), åpnar PR (/lag-pr)
- *    og korrigerer PR-tilbakemeldingar (/korriger-tilbakeldinger-i-pr).
+ *    og korrigerer PR-tilbakemeldingar (/korriger-tilbakemeldinger-i-pr).
  *
  * Skrive tilgang er begrensa av sbx-policy og av at agenten køyrer i
  * sandkassen med eiga brukar — repoet er eit working clone, ikkje prod.
@@ -238,7 +238,7 @@ export function lagAgent(deps: AgentDeps): {
 						"commit med beskrivande melding på norsk. Aldri push til main — jobb på",
 						"eiga feature-grein.",
 						"Når beskjeda seier /lag-pr: push greina og opne PR mot main med gh pr create.",
-						"Når beskjeda seier /korriger-tilbakeldinger-i-pr: les PR-kommenterar med",
+						"Når beskjeda seier /korriger-tilbakemeldinger-i-pr: les PR-kommenterar med",
 						"`gh pr view --comments`, korriger, commit og push.",
 					].join(" "),
 					forespørsel,

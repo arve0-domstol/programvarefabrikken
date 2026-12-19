@@ -22,7 +22,7 @@ vedvarande i `fabrikk-state.json`):
    av agenten og Jira-kommentaren vert oppdatert.
 4. `/start-implementasjon` i tråden → agenten implementerer planen, committar
    undervegs (`/git-commit`), pushar greina og opnar PR (`/lag-pr`).
-5. `/korriger-tilbakeldinger-i-pr` → agenten les PR-kommenterar, korrigerer
+5. `/korriger-tilbakemeldinger-i-pr` → agenten les PR-kommenterar, korrigerer
    og pushar.
 6. Ferdig: Jira-kommentar med sammendrag og PR-lenke, og varsel i Slack.
 
